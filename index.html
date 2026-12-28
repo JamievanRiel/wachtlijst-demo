@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Wachtlijst somatiek en PG (demo)</title>
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="preload" href="lettertype/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+
+<div class="demo">
+  <p><strong>Demo met verzonnen cliënten.</strong> Vul hier geen echte gegevens in. Wat je aanpast, blijft in dit tabblad en verdwijnt als je het sluit.</p>
+  <button type="button" id="opnieuw">Demo opnieuw beginnen</button>
+</div>
+
+<header class="kop">
+  <h1>Wachtlijst somatiek en PG</h1>
+  <label class="zoek">
+    <span class="verborgen">Zoek een cliënt</span>
+    <input type="search" id="zoek" placeholder="Zoek op naam, cliëntnummer of casemanager" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="acties">
+    <button type="button" class="knop op-donker" id="keuzelijsten">Keuzelijsten</button>
+    <button type="button" class="knop op-donker" id="excel">Naar Excel</button>
+    <button type="button" class="knop hoofd" id="toevoegen">Cliënt toevoegen</button>
+  </div>
+</header>
+
+<div class="werk" id="werk">
+  <main class="lijst" id="lijst">
+    <div class="balk">
+      <div class="tabs" role="group" aria-label="Welke lijst">
+        <button type="button" id="tab-wacht" aria-pressed="true">Op de wachtlijst <span id="n-wacht"></span></button>
+        <button type="button" id="tab-opgenomen" aria-pressed="false">Opgenomen <span id="n-opgenomen"></span></button>
+      </div>
+      <div class="filters">
+        <label>Status <select id="f-status"></select></label>
+        <label>Wachtlijst van <select id="f-van"></select></label>
+        <label>In behandeling <select id="f-behandeling"></select></label>
+        <label>Locatie <select id="f-locatie"></select></label>
+        <button type="button" class="tekstknop" id="wis" hidden>Filters wissen</button>
+      </div>
+    </div>
+    <div class="tabelvak" id="tabelvak" tabindex="-1">
+      <table id="tabel">
+        <caption class="verborgen">Cliënten</caption>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="leeg" id="leeg" hidden></p>
+    </div>
+    <p class="legenda"><span class="vak voorkeur">WB</span> eerste voorkeur <span class="vak ook">WB</span> staat ook op deze lijst</p>
+  </main>
+
+  <aside class="kaart" id="kaart" aria-label="Cliëntkaart" hidden></aside>
+</div>
+
+<div class="melding" id="melding" role="status" hidden>
+  <span id="melding-tekst"></span>
+  <button type="button" id="ongedaan">Ongedaan maken</button>
+</div>
+
+<dialog id="dialoog" aria-labelledby="dialoog-titel"></dialog>
+
+<noscript>Deze demo heeft JavaScript nodig. Zet JavaScript aan in je browser en laad de pagina opnieuw.</noscript>
+<script src="gegevens.js"></script>
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
